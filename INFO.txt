@@ -1,0 +1,16 @@
+SPK AHP dan SAW V5
+
+Perubahan:
+- Ditambah kriteria Performa VGA/GPU.
+- Data awal lebih bervariasi: laptop office, ultrabook, entry gaming, dan gaming RTX.
+- Bug input yang kehilangan fokus setelah mengetik 1 huruf sudah diperbaiki.
+- Ditambah watermark Afif Nurfadhil Nugraha.
+- Tetap bisa dijalankan langsung dari index.html dan cocok untuk GitHub Pages.
+
+Cara update GitHub Pages:
+Upload isi folder ini ke root repository:
+index.html
+assets.css
+data.js
+ahp/
+saw/

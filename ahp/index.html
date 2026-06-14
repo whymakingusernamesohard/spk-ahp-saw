@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPK Metode AHP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="watermark">Afif Nurfadhil Nugraha</div>
+
+  <header class="app-header">
+    <div class="nav">
+      <div class="brand">
+        <b>SPK Pemilihan Laptop Terbaik</b>
+        <span>Metode AHP</span>
+      </div>
+      <div class="nav-actions no-print">
+        <a href="../index.html" class="btn light">Beranda</a>
+        <button class="btn dark" onclick="resetData()">Reset</button>
+        <button class="btn green" onclick="window.print()">Cetak</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="hero">
+      <h1>Metode AHP</h1>
+      <p>Input kriteria, alternatif, nilai dasar, serta matriks perbandingan berpasangan. Sistem menghitung bobot prioritas, konsistensi, dan ranking akhir.</p>
+    </section>
+
+    <section class="dashboard">
+      <div class="metric"><span>Kriteria</span><b id="countKriteria">0</b></div>
+      <div class="metric"><span>Alternatif</span><b id="countAlternatif">0</b></div>
+      <div class="metric"><span>CR Kriteria</span><b id="crMetric">0</b></div>
+      <div class="metric"><span>Ranking 1</span><b id="bestAlt">-</b></div>
+    </section>
+
+    <section class="card input-area">
+      <div class="card-title">
+        <div>
+          <h2>Input Kriteria</h2>
+          <p>Kriteria VGA/GPU sudah masuk sebagai benefit dan dapat diedit.</p>
+        </div>
+        <button class="btn" onclick="addCriteria()">Tambah Kriteria</button>
+      </div>
+      <div class="table-wrap"><table id="criteriaInput"></table></div>
+    </section>
+
+    <section class="card input-area">
+      <div class="card-title">
+        <div>
+          <h2>Input Alternatif dan Nilai Dasar</h2>
+          <p>Nilai dasar dipakai untuk membuat matriks alternatif otomatis.</p>
+        </div>
+        <button class="btn" onclick="addAlternative()">Tambah Alternatif</button>
+      </div>
+      <div class="table-wrap"><table id="alternativeInput"></table></div>
+    </section>
+
+    <section class="card input-area">
+      <div class="card-title">
+        <div>
+          <h2>Matriks Perbandingan Kriteria</h2>
+          <p>Edit nilai bagian atas matriks. Nilai kebalikannya mengikuti otomatis.</p>
+        </div>
+        <div class="actions">
+          <button class="btn orange" onclick="generateCriteriaMatrix(); renderMatrixInputs(); calculateAHP();">Generate</button>
+          <button class="btn green" onclick="calculateAHP()">Hitung Ranking</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="criteriaMatrixInput"></table></div>
+    </section>
+
+    <section class="card input-area">
+      <div class="card-title">
+        <div>
+          <h2>Matriks Perbandingan Alternatif</h2>
+          <p>Setiap kriteria memiliki matriks alternatif masing-masing.</p>
+        </div>
+        <button class="btn orange" onclick="generateAlternativeMatrices(); renderAlternativeMatricesInput(); calculateAHP();">Generate</button>
+      </div>
+      <div id="alternativeMatricesInput"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><h2>Bobot Prioritas Kriteria</h2></div>
+      <div class="table-wrap"><table id="criteriaPriority"></table></div>
+      <div class="dashboard" style="margin-top:16px;margin-bottom:0">
+        <div class="metric"><span>Lambda Max</span><b id="lambdaMax">0</b></div>
+        <div class="metric"><span>CI</span><b id="ciValue">0</b></div>
+        <div class="metric"><span>CR</span><b id="crValue">0</b></div>
+        <div class="metric"><span>Status</span><b id="statusValue">-</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><h2>Bobot Prioritas Alternatif</h2></div>
+      <div class="table-wrap"><table id="alternativePriority"></table></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><h2>Nilai Akhir dan Ranking</h2></div>
+      <div class="table-wrap"><table id="rankingTable"></table></div>
+      <p class="notice" id="summary">Isi data lalu klik Hitung Ranking.</p>
+    </section>
+  </main>
+
+  <script src="../data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
